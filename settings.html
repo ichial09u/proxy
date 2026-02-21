@@ -1,0 +1,26 @@
+<div class="glass-panel" id="settings-menu">
+    <h2>Stealth Settings</h2>
+    
+    <div class="setting-item">
+        <p>Tab Cloaker</p>
+        <select id="cloak-select" class="glass-input" onchange="applyCloak()">
+            <option value="none">None</option>
+            <option value="docs">Google Docs</option>
+            <option value="drive">Google Drive</option>
+            <option value="canvas">Canvas</option>
+        </select>
+    </div>
+
+    <div class="setting-item">
+        <p>Emergency Hotkey (Panic)</p>
+        <input type="text" id="panic-url" placeholder="https://classroom.google.com" class="glass-input">
+    </div>
+
+    <div class="setting-item">
+        <p>Automatic About:Blank</p>
+        <label class="switch">
+            <input type="checkbox" id="ab-toggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+</div>

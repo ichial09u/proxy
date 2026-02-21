@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Proxy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+    <!-- Disclaimer Modal -->
+    <div id="disclaimer-modal" class="modal-overlay">
+        <div class="glass-panel modal-content">
+            <h2>⚠️ Safety First</h2>
+            <p>This is a web-based proxy. For your security:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>Do <strong>not</strong> log into personal accounts (Google, Discord, etc.).</li>
+                <li>Avoid entering credit card or sensitive info.</li>
+                <li>Use this for educational purposes only.</li>
+            </ul>
+            <br>
+            <button class="glass-button" onclick="closeDisclaimer()">I Understand</button>
+        </div>
+    </div>
+
+    <!-- Onboarding UI -->
+    <div id="onboarding-container" class="glass-panel">
+        <div id="intro-section" class="fade-up">
+            <h1 class="glow-text">Welcome to Galaxy</h1>
+            <p>Your journey into the cosmic web starts here.</p>
+        </div>
+        <div id="name-section" class="fade-up-delayed">
+            <h3>What is your name?</h3>
+            <input type="text" id="user-name-input" placeholder="Type here..." class="glass-input">
+            <br>
+            <button class="glass-button" onclick="startGalaxy()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Main Proxy UI (hidden until onboarding completes) -->
+    <div id="main-proxy-ui" class="glass-panel" style="margin:40px auto; max-width:500px; display:none;">
+        <input type="text" id="user-input" placeholder="Search DuckDuckGo or type a URL..." class="glass-input">
+        <button onclick="handleSearch()" class="glass-button">Go</button>
+        <hr>
+        <button onclick="launchInInvisibleTab()" class="glass-button">Open in Hidden Tab</button>
+    </div>
+
+    <!-- Settings UI -->
+    <div class="glass-panel" id="settings-menu" style="margin:40px auto; max-width:500px;">
+        <h2>Stealth Settings</h2>
+        <div class="setting-item">
+            <p>Tab Cloaker</p>
+            <select id="cloak-select" class="glass-input" onchange="applyCloak()">
+                <option value="none">None</option>
+                <option value="docs">Google Docs</option>
+                <option value="drive">Google Drive</option>
+                <option value="canvas">Canvas</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <p>Emergency Hotkey (Panic)</p>
+            <input type="text" id="panic-url" placeholder="https://classroom.google.com" class="glass-input">
+        </div>
+        <div class="setting-item">
+            <p>Automatic About:Blank</p>
+            <label class="switch">
+                <input type="checkbox" id="ab-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <script src="onboarding.js"></script>
+    <script src="galaxy-ui.js"></script>
+    <script src="settings.js"></script>
+    <script src="disclaimer.js"></script>
+    <script>
+    // Data for the cloaks
+    const cloaks = {
+        docs: { title: 'Google Docs', icon: 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico' },
+        drive: { title: 'My Drive - Google Drive', icon: 'https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png' },
+        canvas: { title: 'Dashboard', icon: 'https://du11bjcvkwrd.cloudfront.net/favicon.ico' }
+    };
+
+    function applyCloak() {
+        const selected = document.getElementById('cloak-select').value;
+        if (selected === 'none') {
+            localStorage.removeItem('tabTitle');
+            location.reload(); // Resets to original
+        } else {
+            const data = cloaks[selected];
+            cloakTab(data.title, data.icon); // Using the function from the previous step
+        }
+    }
+
+    // Handling the Panic Key from Settings
+    document.addEventListener('keydown', (e) => {
+        const panicUrl = document.getElementById('panic-url').value || 'https://google.com';
+        if (e.key === 'Escape') {
+            window.location.replace(panicUrl);
+        }
+    });
+    </script>
+</body>
+</html>
